@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-03",
+  "direction": "ko->zh",
+  "audio_seconds": 120.0,
+  "source_page": "https://catalog.ldc.upenn.edu/LDC2006S42",
+  "source_audio": "https://catalog.ldc.upenn.edu/desc/addenda/LDC2006S42.wav",
+  "input_events": 106,
+  "final_source_chars": 783,
+  "same_input_trajectory": true,
+  "natural_generation": true,
+  "runs_per_mode": 1,
+  "same_final_translation": false,
+  "always": {
+    "submitted": 41,
+    "generated": 41,
+    "held": 0,
+    "busy_coalesced": 65,
+    "translation_work_ms": 175941,
+    "total_output_tokens": 5853,
+    "final_output_tokens": 1711,
+    "final_finish_reason": "length",
+    "length_limited_generations": 1,
+    "decision_reasons": {
+      "first": 1,
+      "always": 8,
+      "maximum_wait": 3,
+      "source_revision": 28,
+      "final": 1
+    }
+  },
+  "linguistic": {
+    "submitted": 41,
+    "generated": 40,
+    "held": 1,
+    "busy_coalesced": 65,
+    "translation_work_ms": 112366,
+    "total_output_tokens": 4275,
+    "final_output_tokens": 278,
+    "final_finish_reason": "eos",
+    "length_limited_generations": 0,
+    "decision_reasons": {
+      "first": 1,
+      "ko_content_boundary": 4,
+      "maximum_wait": 5,
+      "ko_sentence_end": 1,
+      "source_revision": 26,
+      "ko_pending_predicate": 1,
+      "ko_number": 2,
+      "final": 1
+    }
+  },
+  "interpretation": "Observed elapsed-work ratio is dominated by a repetitive final generation in the always baseline; not a same-quality linguistic speedup.",
+  "always_final_work_ms": 66045.149975,
+  "linguistic_final_work_ms": 6145.051247,
+  "final_generation_difference_ms": 59900.09872799999,
+  "raw_audio_distributed": false,
+  "observed_work_ratio": 1.5657850239396258,
+  "asr_updates": 105,
+  "output_budget_policy": "max(256, min(2048, source UTF-8 bytes)); same in both modes",
+  "matched_held_update_baseline_work_ms": 961.556562,
+  "final_generation_difference_fraction": 0.9421958116869837,
+  "quality_passed": false,
+  "quality_observations": [
+    "Always final generation repeats a personal name and reaches its length limit.",
+    "Linguistic final stops at EOS but has country/entity attribution errors."
+  ],
+  "scope": "One successful comparison per mode; no tuning, averaging, or quality-speedup claim."
+}

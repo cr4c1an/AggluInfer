@@ -82,6 +82,8 @@ public:
             "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
         const std::string id="app-"+std::to_string(++sequence);
         const int prefix=append?std::max(0,lastInputTokens-64):0;
+        // Growing transcripts need more room than the short-utterance budget.
+        const int outputBudget=std::max(256,std::min(2048,int(source.size())));
         // ASR revises spacing and punctuation on each snapshot. Compare lexical
         // content for scheduling, while the model prompt retains the full text.
         const auto gateSource=from=="ko"?KoreanBoundaryGate::normalize(source):
@@ -89,7 +91,7 @@ public:
         json request={{"id",id},{"stream_id",session},{"source_lang",from},{"source",gateSource},
             {"system",system},{"prompt",prompt},{"arrival_ms",body.value("arrival_ms",0)},
             {"mode",body.value("smart",true)?"linguistic":"always"},{"reset_draft",reset},
-            {"is_final",body.value("final",true)},{"steps",256},{"use_prefix_cache",prefix>0},
+            {"is_final",body.value("final",true)},{"steps",outputBudget},{"use_prefix_cache",prefix>0},
             {"cache_prefix_tokens",prefix}};
         const auto line=request.dump()+"\n";fwrite(line.data(),1,line.size(),in);fflush(in);
         std::unique_lock<std::mutex> lock(mutex);
@@ -99,11 +101,13 @@ public:
         auto event=events.at(id);events.erase(id);lock.unlock();
         json result={{"generated",event.at("generated")},{"reason",event.at("reason")}};
         result["gate_source"]=gateSource;
+        result["output_budget"]=outputBudget;
         if(event.at("generated")){
             const auto& inference=event.at("inference");lastText=inference.at("text");
             lastInputTokens=inference.at("input_tokens");lastSource=source;
             result["work_ms"]=event.at("total_ms");
             result["output_tokens"]=inference.at("output_tokens");
+            result["finish_reason"]=inference.at("finish_reason");
         }
         lastSession=session;lastFrom=from;lastTo=to;result["text"]=lastText;
         return result;
