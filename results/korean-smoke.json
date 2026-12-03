@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-03",
+  "direction": "ko->zh",
+  "audio_seconds": 4.608,
+  "audio_source": "official SenseVoice ONNX conversion test_wavs/ko.wav",
+  "asr_updates": 3,
+  "input_events": 4,
+  "same_input_trajectory": true,
+  "natural_generation": true,
+  "runs_per_mode": 1,
+  "always": {
+    "submitted": 4,
+    "generated": 4,
+    "held": 0,
+    "busy_coalesced": 0,
+    "translation_work_ms": 2309
+  },
+  "linguistic": {
+    "submitted": 4,
+    "generated": 4,
+    "held": 0,
+    "busy_coalesced": 0,
+    "translation_work_ms": 2319
+  },
+  "same_final_translation": true,
+  "speedup": 0.9956877964639931,
+  "interpretation": "No invocation reduction on this short sample; no tuning or repeated averages."
+}

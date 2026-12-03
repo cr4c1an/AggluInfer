@@ -2,6 +2,7 @@
 // Loopback adapter for the unchanged translation worker.
 #include "httplib.h"
 #include "json.hpp"
+#include "KoreanBoundaryGate.hpp"
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
@@ -19,6 +20,10 @@
 #include <sys/prctl.h>
 
 using json=nlohmann::json;
+
+static std::string languageName(const std::string& code){
+    if(code=="ja")return "日语";if(code=="ko")return "韩语";return "简体中文";
+}
 
 static std::string gateContent(std::string source){
     // Keep lexical marks such as the Japanese long-vowel mark and quotation marks.
@@ -71,7 +76,7 @@ public:
         const bool reset=session!=lastSession || from!=lastFrom || to!=lastTo;
         if(reset){lastInputTokens=0;lastSource.clear();lastText.clear();}
         const bool append=source.compare(0,lastSource.size(),lastSource)==0;
-        const std::string fromName=from=="ja"?"日语":"中文",toName=to=="ja"?"日语":"简体中文";
+        const std::string fromName=languageName(from),toName=languageName(to);
         const std::string system="你是一名专业口译员。将用户提供的"+fromName+"翻译成"+toName+"。只输出译文，不要解释，不要补充原文没有的信息。";
         const std::string prompt="<|im_start|>system\n"+system+"<|im_end|>\n<|im_start|>user\n"+source+
             "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
@@ -79,7 +84,8 @@ public:
         const int prefix=append?std::max(0,lastInputTokens-64):0;
         // ASR revises spacing and punctuation on each snapshot. Compare lexical
         // content for scheduling, while the model prompt retains the full text.
-        const auto gateSource=from=="ja"&&body.value("asr",false)?gateContent(source):source;
+        const auto gateSource=from=="ko"?KoreanBoundaryGate::normalize(source):
+            from=="ja"&&body.value("asr",false)?gateContent(source):source;
         json request={{"id",id},{"stream_id",session},{"source_lang",from},{"source",gateSource},
             {"system",system},{"prompt",prompt},{"arrival_ms",body.value("arrival_ms",0)},
             {"mode",body.value("smart",true)?"linguistic":"always"},{"reset_draft",reset},

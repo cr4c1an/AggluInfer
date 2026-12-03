@@ -4,7 +4,7 @@
 
 ## 与父版的关系
 
-界面的直接父版为 `c07ea5b`（Snapshot tablet-validated AggluInfer runtime）。本次不改 `native/translation_worker.cpp`、`include/` 的语言规则、`runtime/` 或 MNN 源快照。新增部分是 Android、语音 JNI、本机桥接和构建部署工具。
+最初界面提交 `d97c6d0` 的直接父版为 `c07ea5b`（Snapshot tablet-validated AggluInfer runtime）。最初界面不改原语言规则或推理内核；后续韩语接入新增 `include/KoreanBoundaryGate.hpp`，修改门控分派，并重新编译 worker。`native/translation_worker.cpp`、`runtime/` 和 MNN 源快照仍未改动。
 
 ```text
 AudioRecord → Silero VAD → 当前片段每约一秒重识别（SenseVoice，CPU 两线程）
@@ -53,9 +53,9 @@ python tools/deploy_android_speech.py --serial "$DEVICE_SERIAL" --models local/s
 
 ## 使用和对照
 
-点击“开始说话”，原文约每秒更新；点击“结束并译完”会处理剩余音频，强制最终翻译。默认方向日→中，语言规则目前只支持该源语言；中→日正常翻译但绕过这套规则。
+点击语言栏可选择日→中、中→日、韩→中、中→韩，中间箭头反转方向，应用记住上次选择。点击“开始说话”，原文约每秒更新；点击“结束并译完”会处理剩余音频，强制最终翻译。日语和韩语源文分别启用各自规则，中文源文绕过规则。韩语复用现有 SenseVoice 识别模型与翻译权重，无额外模型下载。韩语接入与简单测量见 [韩语说明](../docs/korean.md)。
 
-语言模式会显示“附和语等待”“结构未闭合”“否定或转折”等实际决策。识别器频繁调整的空格和句末标点，仅在桥接的门控比较输入中去除；翻译 prompt 始终保留原文，词语修订仍触发更新。长音符和引号保留。
+语言模式显示实际决策原因。日语识别文本在门控比较时去掉空格和句末标点；韩语只去标点、合并多余空白，保留词组间空格。翻译 prompt 始终保留原文，词语修订仍触发更新。长音符和引号保留。
 
 翻译忙时只保留最新待处理原文。该行为在两种模式中相同，界面单列“忙时合并”，不归为语言学收益。“输入事件”包含识别文字变化和最终结束通知。
 

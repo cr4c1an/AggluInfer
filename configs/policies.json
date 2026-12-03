@@ -4,7 +4,7 @@
       "family": "always"
     },
     "linguistic": {
-      "family": "ja_source_boundary"
+      "family": "source_boundary"
     }
   }
 }

@@ -2,6 +2,7 @@
 #include "json.hpp"
 #include "linguistic_prior.hpp"
 #include "JapaneseBoundaryGate.hpp"
+#include "KoreanBoundaryGate.hpp"
 #include <algorithm>
 #include <cmath>
 #include <map>
@@ -49,6 +50,7 @@ public:
             throw std::runtime_error("arrival time moved backwards without reset");
         const auto policy=mPolicies.at("policies").at(mode);
         const std::string family=policy.at("family");
+        const std::string language=request.value("source_lang",std::string("ja"));
         Decision result;
         result.features=features(state,source,arrival);
         if(state.ids.empty()){result.generate=true;result.reason="first";}
@@ -57,12 +59,17 @@ public:
             result.generate=true;result.reason="source_revision";
         }
         else if(arrival-state.arrivalMs>=mMaximumWait){result.generate=true;result.reason="maximum_wait";}
-        else if(request.value("source_lang",std::string("ja"))!="ja"){
+        else if(language!="ja"&&language!="ko"){
             result.generate=true;result.reason="language_bypass";
         }
-        else if(family=="ja_source_boundary"){
-            auto d=JapaneseBoundaryGate::decide(state.source,source);
-            result.generate=d.generate;result.reason=d.reason;
+        else if(family=="source_boundary"||family=="ja_source_boundary"){
+            if(language=="ko"){
+                auto d=KoreanBoundaryGate::decide(state.source,source);
+                result.generate=d.generate;result.reason=d.reason;
+            }else{
+                auto d=JapaneseBoundaryGate::decide(state.source,source);
+                result.generate=d.generate;result.reason=d.reason;
+            }
         }
         else if(family=="always"){result.generate=true;result.reason="always";}
         else if(family=="interval"){

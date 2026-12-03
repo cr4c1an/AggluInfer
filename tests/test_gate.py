@@ -58,4 +58,45 @@ class GateTest(unittest.TestCase):
             {'arrival_ms':0,'source':'はい','reset_draft':True}])
         self.assertEqual(es[-1]['reason'],'first')
 
+    def test_korean_connective_then_completed_sentence(self):
+        es=run([{'source_lang':'ko','arrival_ms':0,'source':'안녕하세요'},
+            {'source_lang':'ko','arrival_ms':700,'source':'안녕하세요 자료를 준비하고'},
+            {'source_lang':'ko','arrival_ms':1400,'source':'안녕하세요 자료를 준비하고 회의를 시작합니다'}])
+        self.assertEqual([e['reason'] for e in es],['first','ko_open_clause','ko_sentence_end'])
+
+    def test_korean_held_text_survives_backchannel(self):
+        es=run([{'source_lang':'ko','arrival_ms':0,'source':'안녕하세요'},
+            {'source_lang':'ko','arrival_ms':500,'source':'안녕하세요 자료를 준비하고'},
+            {'source_lang':'ko','arrival_ms':1000,'source':'안녕하세요 자료를 준비하고 네'}])
+        self.assertEqual(es[-1]['reason'],'ko_open_clause')
+
+    def test_korean_negative_and_number_override_wait(self):
+        for tail in ['자료가 없어서','자료를 준비하지 않으면','3시부터']:
+            es=run([{'source_lang':'ko','arrival_ms':0,'source':'안녕하세요'},
+                {'source_lang':'ko','arrival_ms':500,'source':'안녕하세요 '+tail}])
+            self.assertTrue(es[-1]['generate'])
+        es=run([{'source_lang':'ko','arrival_ms':0,'source':'오늘은 가지 않'},
+            {'source_lang':'ko','arrival_ms':500,'source':'오늘은 가지 않습니다'}])
+        self.assertEqual(es[-1]['reason'],'ko_sentence_end')
+
+    def test_korean_ambiguous_nouns_and_polite_question(self):
+        for tail in ['라면','사고','가는데요','준비합니까','뭡니까','삽니까']:
+            es=run([{'source_lang':'ko','arrival_ms':0,'source':'안녕하세요'},
+                {'source_lang':'ko','arrival_ms':500,'source':'안녕하세요 '+tail}])
+            self.assertTrue(es[-1]['generate'])
+
+    def test_korean_spacing_and_pending_predicate(self):
+        es=run([{'source_lang':'ko','arrival_ms':0,'source':'안녕하세요'},
+            {'source_lang':'ko','arrival_ms':500,'source':'안녕하세요 서울에서'},
+            {'source_lang':'ko','arrival_ms':1000,'source':'안녕하세요 서울에서 안내를 시작합니다'}])
+        self.assertEqual([e['reason'] for e in es],['first','ko_pending_predicate','ko_sentence_end'])
+
+    def test_korean_backchannel_revision_final_and_timeout(self):
+        es=run([{'source_lang':'ko','arrival_ms':0,'source':'회의를 시작합니다'},
+            {'source_lang':'ko','arrival_ms':500,'source':'회의를 시작합니다 네'},
+            {'source_lang':'ko','arrival_ms':3000,'source':'회의를 시작합니다 네 네'},
+            {'source_lang':'ko','arrival_ms':3500,'source':'회의를 시작하지 않습니다'},
+            {'source_lang':'ko','arrival_ms':4000,'source':'회의를 시작하지 않습니다 네','is_final':True}])
+        self.assertEqual([e['reason'] for e in es],['first','ko_backchannel','maximum_wait','source_revision','final'])
+
 if __name__=='__main__': unittest.main()

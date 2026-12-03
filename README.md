@@ -4,7 +4,7 @@
 
 本仓库发布一个基于 MNN 和 Hexagon V79 的研究原型：输入文本不断增长时，复用输入前缀，根据源语言结构决定是否重译，并利用已有译文进行多行草稿验证。附带设备端选词、紧凑分组参数、输出候选词表的处理代码，以及兼容的精简 MNN 源码快照。
 
-语言规则目前以日语为具体实例，实验方向为日→中；其他语种默认绕过该规则。项目没有证明跨黏着语泛化，也不把 MNN 本身或前缀缓存概念作为原创贡献。
+语言规则支持日语和韩语源文，分别使用独立规则；历史性能表对应日→中，韩→中新增实现与简单实机检查单独记录。其他语种默认绕过规则。项目没有证明一套规则跨黏着语泛化，也不把 MNN 本身或前缀缓存概念作为原创贡献。
 
 ## 安卓界面
 
@@ -33,7 +33,7 @@ python tools/check_release.py
 
 | 部分 | 作用 | 入口 |
 |---|---|---|
-| 语言感知更新 | 少做部分中间重译，最终内容继续累积处理 | `include/JapaneseBoundaryGate.hpp` |
+| 语言感知更新 | 少做部分中间重译，最终内容继续累积处理 | `include/JapaneseBoundaryGate.hpp`、`include/KoreanBoundaryGate.hpp` |
 | 输入前缀复用 | 保存/恢复 KV 和线性注意力循环状态 | `native/translation_worker.cpp`、`runtime/` |
 | 旧译文验证 | 从已知译文查找草稿，目标模型最多八行验证，拒绝后恢复状态 | `native/translation_worker.cpp` |
 | DSP 选词与候选表 | 返回 token 编号，减少完整分数回传和输出层计算 | `tools/prepare_output_head.py` |

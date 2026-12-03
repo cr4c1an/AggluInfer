@@ -53,6 +53,7 @@ public class MainActivity extends Activity {
     @Override public void onCreate(Bundle saved){
         super.onCreate(saved);
         port=getPreferences(0).getInt("port",8768);
+        from=getPreferences(0).getString("source_lang","ja");to=getPreferences(0).getString("target_lang","zh");
         if(saved!=null){source=saved.getString("source","");target=saved.getString("target","");
             from=saved.getString("from","ja");to=saved.getString("to","zh");session=saved.getString("session",session);origin=saved.getLong("origin",origin);}
         committedSource=source;
@@ -157,7 +158,7 @@ public class MainActivity extends Activity {
         TextView value=text(first?language(from):language(to),18,INK,true);
         marginAdd(b,value,new LinearLayout.LayoutParams(-2,-2),0,4,0,0);
         if(first)sourceLanguage=value;else targetLanguage=value;
-        b.setOnClickListener(v->swapLanguages());return b;
+        b.setOnClickListener(v->chooseLanguages());return b;
     }
 
     private LinearLayout card(boolean translated){
@@ -199,7 +200,7 @@ public class MainActivity extends Activity {
     private GradientDrawable shape(int color,int radius,boolean border){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(radius));if(border)d.setStroke(dp(1),LINE);return d;}
     private void marginAdd(LinearLayout parent,View child,LinearLayout.LayoutParams p,int l,int t,int r,int b){p.setMargins(dp(l),dp(t),dp(r),dp(b));parent.addView(child,p);}
     private int dp(float value){return Math.round(value*getResources().getDisplayMetrics().density);}
-    private String language(String code){return code.equals("ja")?"日语":"中文";}
+    private String language(String code){return code.equals("ja")?"日语":code.equals("ko")?"韩语":"中文";}
 
     private void updateText(){
         sourceView.setText(source);sourceView.setTextSize(source.isEmpty()?30:22);
@@ -297,7 +298,17 @@ public class MainActivity extends Activity {
         trajectory.clear();events.clear();generated=held=submitted=coalesced=0;workMs=0;gateStatus="等待说话";updateText();
         new File(getExternalFilesDir(null),"last-session.json").delete();
     }
-    private void swapLanguages(){if(recording||speechDraining||busy){toast("请先结束当前处理");return;}String previous=from;from=to;to=previous;clear();}
+    private void chooseLanguages(){
+        if(recording||speechDraining||busy||replaying){toast("请先结束当前处理");return;}
+        String[] a={"ja","zh","ko","zh"},b={"zh","ja","zh","ko"};
+        new AlertDialog.Builder(this).setTitle("翻译方向").setItems(new String[]{"日语 → 中文","中文 → 日语","韩语 → 中文","中文 → 韩语"},
+            (d,which)->setLanguages(a[which],b[which])).setNegativeButton("取消",null).show();
+    }
+    private void setLanguages(String a,String b){
+        if(recording||speechDraining||busy||replaying){toast("请先结束当前处理");return;}
+        from=a;to=b;clear();getPreferences(0).edit().putString("source_lang",from).putString("target_lang",to).apply();
+    }
+    private void swapLanguages(){setLanguages(to,from);}
     private void copy(String value){if(value.isEmpty()){toast("还没有可复制的译文");return;}
         ((ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("AggluInfer",value));toast("已复制译文");}
     private void showHistory(){String message=history.isEmpty()?"对话开始后，本次会话的译文会留在这里。\n记录仅保留在当前应用内存中。":String.join("\n\n────────\n\n",history);
@@ -349,6 +360,13 @@ public class MainActivity extends Activity {
     }
     private String reason(String value){
         switch(value){
+            case "ko_backchannel":return "韩语附和语 · 等后续内容一起翻译";
+            case "ko_open_clause":return "韩语连接词尾 · 等待后半句";
+            case "ko_pending_predicate":return "韩语格助词 · 等待谓语";
+            case "ko_sentence_end":return "韩语句末词尾 · 更新译文";
+            case "ko_revision_cue":return "韩语否定或转折 · 更新译文";
+            case "ko_number":return "新增数字 · 更新译文";
+            case "ko_source_revision":return "识别改写前文 · 更新译文";
             case "ling_backchannel":return "附和语 · 等后续内容一起翻译";
             case "ling_open_clause":return "结构未闭合 · 等待后半句";
             case "ling_revision_cue":return "否定或转折 · 更新译文";
@@ -428,7 +446,7 @@ public class MainActivity extends Activity {
         if(request==7&&results.length>0&&results[0]==PackageManager.PERMISSION_GRANTED)record();}
     private void speak(){
         if(target.isEmpty())return;if(!ttsReady){toast("朗读引擎尚未就绪");return;}
-        Locale locale=to.equals("ja")?Locale.JAPANESE:Locale.SIMPLIFIED_CHINESE;
+        Locale locale=to.equals("ja")?Locale.JAPANESE:to.equals("ko")?Locale.KOREAN:Locale.SIMPLIFIED_CHINESE;
         if(tts.isLanguageAvailable(locale)<TextToSpeech.LANG_AVAILABLE){toast("设备尚未安装该语种的朗读语音");return;}
         android.speech.tts.Voice voice=null;
         if(tts.getVoices()!=null)for(android.speech.tts.Voice v:tts.getVoices())if(!v.isNetworkConnectionRequired()&&v.getLocale().getLanguage().equals(locale.getLanguage())){voice=v;break;}

@@ -1,0 +1,4 @@
+{"id": "ko-0", "stream_id": "korean-example", "mode": "linguistic", "source_lang": "ko", "arrival_ms": 0, "source": "안녕하세요", "is_final": false}
+{"id": "ko-1", "stream_id": "korean-example", "mode": "linguistic", "source_lang": "ko", "arrival_ms": 800, "source": "안녕하세요 자료를 준비하고", "is_final": false}
+{"id": "ko-2", "stream_id": "korean-example", "mode": "linguistic", "source_lang": "ko", "arrival_ms": 1600, "source": "안녕하세요 자료를 준비하고 회의를 시작합니다", "is_final": false}
+{"id": "ko-3", "stream_id": "korean-example", "mode": "linguistic", "source_lang": "ko", "arrival_ms": 2400, "source": "안녕하세요 자료를 준비하고 회의를 시작합니다 네", "is_final": true}

@@ -9,7 +9,7 @@
 | `id` | 更新编号 |
 | `stream_id` | 会话编号 |
 | `mode` | `always` 或 `linguistic` |
-| `source_lang` | 当前规则为 `ja`；其他值绕过语言规则 |
+| `source_lang` | `ja` 选择日语规则，`ko` 选择韩语规则；其他值绕过语言规则 |
 | `arrival_ms` | 单调递增的源事件时间，重置时可重新开始 |
 | `source` | 当前完整增长源文，不能只发送新增几个字 |
 | `reset_draft` | 新会话第一条设为 true |
