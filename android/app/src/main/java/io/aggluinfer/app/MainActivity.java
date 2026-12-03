@@ -105,7 +105,6 @@ public class MainActivity extends Activity {
         LinearLayout header=row();
         LinearLayout title=new LinearLayout(this);title.setOrientation(LinearLayout.VERTICAL);
         TextView brand=text("AggluInfer",wide?32:27,INK,true);brand.setLetterSpacing(-0.025f);title.addView(brand);
-        TextView tagline=text("此刻，自在交流。",14,MUTED,false);marginAdd(title,tagline,new LinearLayout.LayoutParams(-2,-2),0,6,0,0);
         header.addView(title,new LinearLayout.LayoutParams(0,-2,1));
         LinearLayout badge=row();badge.setPadding(dp(13),dp(9),dp(13),dp(9));badge.setBackground(shape(0xffE8EDDF,20,false));
         Icon lock=new Icon("lock",INK);badge.addView(lock,new LinearLayout.LayoutParams(dp(14),dp(14)));
@@ -176,10 +175,10 @@ public class MainActivity extends Activity {
         if(translated)targetView=body;else {sourceView=body;body.setOnClickListener(v->edit());}
         View line=new View(this);line.setBackgroundColor(translated?0xffDCE5D4:LINE);c.addView(line,new LinearLayout.LayoutParams(-1,dp(1)));
         LinearLayout footer=row();
-        if(translated){TextView hint=text("跟随表达，更新译文",11,MUTED,false);footer.addView(hint,new LinearLayout.LayoutParams(0,-2,1));
+        if(translated){footer.addView(new View(this),new LinearLayout.LayoutParams(0,1,1));
             TextView speak=smallAction("朗读",this::speak);footer.addView(speak);
             TextView copy=smallAction("复制",()->copy(target));marginAdd(footer,copy,new LinearLayout.LayoutParams(-2,-2),18,0,0,0);
-        }else {sourceCount=text("从一句话开始",11,MUTED,false);footer.addView(sourceCount,new LinearLayout.LayoutParams(0,-2,1));
+        }else {sourceCount=text("",11,MUTED,false);footer.addView(sourceCount,new LinearLayout.LayoutParams(0,-2,1));
             footer.addView(smallAction("编辑",this::edit));}
         marginAdd(c,footer,new LinearLayout.LayoutParams(-1,dp(38)),0,7,0,0);return c;
     }
@@ -203,11 +202,11 @@ public class MainActivity extends Activity {
     private String language(String code){return code.equals("ja")?"日语":"中文";}
 
     private void updateText(){
-        sourceView.setText(source.isEmpty()?"等你开口。":source);sourceView.setTextSize(source.isEmpty()?30:22);
+        sourceView.setText(source);sourceView.setTextSize(source.isEmpty()?30:22);
         sourceView.setTextColor(source.isEmpty()?0xffA0ABA4:INK);
-        targetView.setText(target.isEmpty()?"让每一句话，\n都被理解。":target);targetView.setTextSize(target.isEmpty()?28:23);
+        targetView.setText(target);targetView.setTextSize(target.isEmpty()?28:23);
         targetView.setTextColor(target.isEmpty()?0xff91A28D:INK);
-        sourceCount.setText(source.isEmpty()?"从一句话开始":source.length()+" 字 · 可编辑");
+        sourceCount.setText(source.isEmpty()?"":source.length()+" 字");
         targetStatus.setText(busy?"正在翻译":!lastError.isEmpty()?lastError:target.isEmpty()?"等待输入":"已更新");
         sourceLanguage.setText(language(from));targetLanguage.setText(language(to));
         modeButton.setText(smart?"语言学门控":"逐次更新");decisionNote.setText(gateStatus);
