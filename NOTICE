@@ -1,0 +1,21 @@
+AggluInfer
+Copyright 2026 AggluInfer contributors
+
+This project contains modified MNN source code.
+MNN: Copyright 2018 Alibaba Group Holding Limited.
+Upstream: https://github.com/alibaba/MNN
+MNN is distributed under the Apache License, Version 2.0.
+
+The runtime/overlay directory contains integration source snapshots.
+third_party/mnn contains a reduced compatible source snapshot and those overlays.
+Existing notices in each file are retained. MNN and its bundled components are
+not represented as original work by AggluInfer.
+
+third_party/nlohmann/json.hpp is JSON for Modern C++ 3.11.3.
+Copyright 2013-2024 Niels Lohmann. MIT License; see its LICENSE.MIT file.
+
+Additional dependency notices are retained within third_party/mnn/3rd_party.
+The top-level license does not replace the individual dependency licenses.
+
+Qualcomm SDKs, proprietary libraries, model weights and experimental audio/text
+datasets are not included and are not relicensed by this project.

@@ -1,0 +1,437 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "path": "source/backend/hexagon/backend/HexagonBackend.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/backend/HexagonCommand.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/backend/HexagonFunctions.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/backend/HexagonRuntime.cpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/backend/HexagonRuntime.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/backend/dsp_op_name.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/backend/dsprpc_interface.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/CompactAlphaRows.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonAttention.cpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonAttention.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonAttentionUtils.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonBinary.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonCast.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonConvolution.cpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonConvolution.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonConvolutionDepthwise.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonDeconvolution.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonExecution.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonExecutionFactory.cpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonExecutionFactory.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonFusedLinear.cpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonFusedLinear.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonGatedRMSNorm.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonKVCacheManager.cpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonKVCacheManager.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonLSTM.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonLayerNorm.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonLinearAttention.cpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonLinearAttention.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonLoop.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonPRelu.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonPooling.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonRaster.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonReduction.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonRelu.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonRelu6.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonRoPE.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonScale.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonSelect.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonSharedGather.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonSoftmax.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonTMac.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonTopKV2.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/execution/HexagonUnary.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/dma_utils.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/hmx_mgr.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/hmx_queue.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/hmx_utils.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/hvx_convert.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/hvx_math.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/hvx_utils.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/mmap_mgr.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/ops.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/power.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/pwl.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/utils.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/vrmpy_to_hmx.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/vtcm_mgr.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/dsp/worker_pool.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/host/op_export.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/host/session.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/htp_attn_params.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/htp_command.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/htp_gated_rms_norm_params.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/htp_ops.idl",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/op_reg.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/include/transpose_hvx.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/src/dsp/attention_common.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/src/dsp/attention_k8_codec.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/src/dsp/attention_private.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/src/dsp/attention_sync_process.cc",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/src/dsp/attention_sync_setup.cc",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/src/dsp/execute_command.cc",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/src/dsp/im2col_convolution_fp16_internal.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/src/dsp/linear_attention_ops.cc",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/src/dsp/matmul_q4block_ops.cc",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/src/dsp/ops/hexkl_activation_cache.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/src/dsp/ops/matmul_q4block_gemv_i8.c",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/src/dsp/ops/matmul_q4block_hexkl.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/src/dsp/ops/matmul_q4fp16.c",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/htp-ops-lib/src/dsp/region_ops.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/schema/Command.fbs",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/backend/hexagon/schema/current/Command_generated.h",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/core/ConvolutionCommon.cpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "source/core/KVMeta.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/include/llm/attention_mask.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/include/llm/llm.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/include/llm/reranker.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/diskembedding.cpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/diskembedding.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/embedding.cpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/kvmeta.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/llm.cpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/llmconfig.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/omni.cpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/omni.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/prompt_cache_utils.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/sampler.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/speculative_decoding/generate.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/speculative_decoding/lookahead.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/speculative_decoding/ngram.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/speculative_decoding/tokentree.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/token_compressor.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/tokenizer/jinja.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/tokenizer/tokenizer.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/tokenizer/unicode.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/tokenizer/unicode_data.hpp",
+      "kind": "MNN-derived integration source"
+    },
+    {
+      "path": "transformers/llm/engine/src/ujson.hpp",
+      "kind": "MNN-derived integration source"
+    }
+  ]
+}

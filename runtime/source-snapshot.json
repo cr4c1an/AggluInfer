@@ -1,0 +1,23 @@
+{
+  "component": "MNN CPU/Hexagon source snapshot with AggluInfer integration",
+  "upstream": "https://github.com/alibaba/MNN",
+  "version_family": "3.6.2",
+  "exact_upstream_commit_available": false,
+  "overlay_files": 108,
+  "omitted": [
+    "unrelated device backends",
+    "apps",
+    "models",
+    "SDKs",
+    "compiled objects",
+    "private workloads"
+  ],
+  "licensing": "MNN Apache-2.0; individual bundled dependency notices retained",
+  "snapshot_files": 1835,
+  "snapshot_bytes": 28063087,
+  "android_host_and_worker_cross_link_completed": true,
+  "v79_functional_smoke_completed": true,
+  "report_final_stage_replay_completed": true,
+  "full_historical_ladder_remeasured": false,
+  "dsp_clean_rebuild_completed": false
+}

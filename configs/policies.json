@@ -1,0 +1,10 @@
+{
+  "policies": {
+    "always": {
+      "family": "always"
+    },
+    "linguistic": {
+      "family": "ja_source_boundary"
+    }
+  }
+}

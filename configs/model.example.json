@@ -1,0 +1,20 @@
+{
+  "llm_model": "llm.mnn",
+  "llm_weight": "llm.mnn.weight",
+  "tokenizer_file": "tokenizer.mtok",
+  "backend_type": "hexagon",
+  "thread_num": 4,
+  "precision": "low",
+  "memory": "low",
+  "sampler_type": "greedy",
+  "max_new_tokens": 1024,
+  "reuse_kv": false,
+  "dynamic_option": 2,
+  "attention_mode": 8,
+  "use_mmap": false,
+  "use_cached_mmap": false,
+  "kvcache_mmap": false,
+  "async": false,
+  "all_logits": false,
+  "hidden_states": false
+}

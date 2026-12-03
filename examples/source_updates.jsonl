@@ -1,0 +1,4 @@
+{"id":"demo-1","stream_id":"demo","mode":"linguistic","source_lang":"ja","arrival_ms":0,"source":"明日の予定について話します。","reset_draft":true}
+{"id":"demo-2","stream_id":"demo","mode":"linguistic","source_lang":"ja","arrival_ms":500,"source":"明日の予定について話します。\nはい。"}
+{"id":"demo-3","stream_id":"demo","mode":"linguistic","source_lang":"ja","arrival_ms":1000,"source":"明日の予定について話します。\nはい。\n公園に行くとか"}
+{"id":"demo-4","stream_id":"demo","mode":"linguistic","source_lang":"ja","arrival_ms":1500,"source":"明日の予定について話します。\nはい。\n公園に行くとか、映画を見るとか。","is_final":true}

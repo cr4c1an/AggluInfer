@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: Apache-2.0
+// Derived from MNN; original notices are preserved below.
+// Modified for AggluInfer source-state, compact-weight or verification integration.
+namespace DSPCOMMAND;
+attribute "priority";
+table Tensor {
+    fd:int;
+    offset:int;
+    size:int;
+}
+table Command {
+    type:int;
+    inputs:[Tensor];
+    outputs:[Tensor];
+    params:[int];
+}
+
+table SyncGroup {
+    inputs:[Tensor];
+    outputs:[Tensor];
+}

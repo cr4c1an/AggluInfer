@@ -1,0 +1,15 @@
+name: Source checks
+on: [push, pull_request]
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tools/check_release.py
+      - run: python -m unittest discover -s tests -p test_tools.py
+      - run: cmake -S . -B build -DCMAKE_EXE_LINKER_FLAGS=-Wl,--build-id=none
+      - run: cmake --build build --parallel 2
+      - run: ctest --test-dir build --output-on-failure
