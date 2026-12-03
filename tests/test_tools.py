@@ -11,6 +11,13 @@ def module(name):
     out=importlib.util.module_from_spec(spec);spec.loader.exec_module(out);return out
 
 class ToolsTest(unittest.TestCase):
+    def test_visual_assets_are_listed_for_manual_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'preview.png').write_bytes(b'\x89PNG\r\n\x1a\n')
+            report=module('check_release').scan(root)
+            self.assertEqual(report['visual_assets_require_manual_review'],['preview.png'])
+            self.assertEqual(report['findings'],[])
+
     def test_scanner_flags_and_does_not_echo_secrets(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); (root/'sample.txt').write_text('Owner: example-private-owner\n')

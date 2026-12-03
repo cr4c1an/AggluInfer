@@ -17,5 +17,15 @@ Copyright 2013-2024 Niels Lohmann. MIT License; see its LICENSE.MIT file.
 Additional dependency notices are retained within third_party/mnn/3rd_party.
 The top-level license does not replace the individual dependency licenses.
 
+The Android loopback adapter uses cpp-httplib from the vendored MNN headers.
+Copyright (c) 2025 Yuji Hirose. MIT License; see
+third_party/cpp-httplib-LICENSE.MIT.
+
+The optional Android speech component downloads sherpa-onnx (Apache-2.0),
+ONNX Runtime (MIT and third-party notices), SenseVoiceSmall and Silero VAD.
+Runtime libraries and models are not committed. Their licenses and sources
+are described in android/README.md and android/app/src/main/assets/speech-notices.txt.
+The build retains supplied runtime license texts in the APK's assets/licenses/.
+
 Qualcomm SDKs, proprietary libraries, model weights and experimental audio/text
 datasets are not included and are not relicensed by this project.

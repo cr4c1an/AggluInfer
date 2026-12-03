@@ -1,0 +1,20 @@
+AggluInfer offline speech component
+
+sherpa-onnx v2.0.3: Copyright (c) 2022-2026 Xiaomi Corporation and contributors.
+Apache License 2.0. https://github.com/k2-fsa/sherpa-onnx
+The full library license is bundled by tools/build_android_speech.py.
+
+ONNX Runtime: Copyright (c) Microsoft Corporation. MIT License.
+https://github.com/microsoft/onnxruntime
+The release's license and third-party notices must accompany distributed libraries.
+
+SenseVoiceSmall model: https://huggingface.co/FunAudioLLM/SenseVoiceSmall
+ONNX conversion: https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17
+The converted model license refers to the FunASR project license terms.
+Model files are downloaded separately and are not covered by AggluInfer's license.
+
+Silero VAD: https://github.com/snakers4/silero-vad (MIT License).
+Model files are downloaded separately.
+
+The optional MNN/Hexagon runtime retains its original dependency licenses.
+Qualcomm RPC/DSP binaries are supplied separately under their applicable terms.

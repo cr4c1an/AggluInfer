@@ -22,6 +22,14 @@ __pycache__/
 *.mp4
 *.log
 *.jsonl.local
+*.apk
+*.dex
+*.class
+*.keystore
+*.jks
+/android/.gradle/
+/android/app/build/
+/android/local.properties
 .DS_Store
 /third_party/mnn/source/backend/hexagon/htp-ops-lib/android_*/
 /third_party/mnn/source/backend/hexagon/htp-ops-lib/hexagon_*/
